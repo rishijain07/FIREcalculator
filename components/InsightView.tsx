@@ -34,7 +34,7 @@ const InsightView: React.FC<Props> = ({ data, onReset }) => {
 
       <div className="text-center space-y-4">
         <p className="text-zinc-500 text-sm italic">
-          "The pen (car, house, insta-worthy trips) gives a moment of glory, but your happiness will come from how you feel in your daily routine."
+          "The things you own, fun trips, and achievements give temporary happiness, but true joy comes from how you feel in your daily life."
         </p>
         
         <button
