@@ -1,5 +1,8 @@
 import React from 'react';
+import { Card } from './ui/Card';
+import { Button } from './ui/Button';
 import { GeminiReflectionResult } from '../types';
+import { Sparkles } from 'lucide-react';
 
 interface Props {
   data: GeminiReflectionResult;
@@ -8,41 +11,37 @@ interface Props {
 
 const InsightView: React.FC<Props> = ({ data, onReset }) => {
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12 animate-fade-in-up">
-      <h2 className="text-3xl font-bold text-white mb-8 text-center">The Reality Check</h2>
-
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 mb-8">
-        <h3 className="text-zinc-500 text-xs uppercase tracking-widest font-bold mb-6">Your Future Routine</h3>
-        <ul className="space-y-4">
-          {data.summary.map((point, idx) => (
-            <li key={idx} className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-900/50 text-emerald-500 flex items-center justify-center text-sm font-bold border border-emerald-900">
-                {idx + 1}
-              </span>
-              <span className="text-zinc-200 text-lg">{point}</span>
-            </li>
-          ))}
-        </ul>
+    <div className="max-w-3xl mx-auto space-y-6 animate-fade-in-up">
+      <div className="flex items-center gap-3 mb-6 justify-center">
+        <Sparkles className="w-6 h-6 text-amber-400" />
+        <h2 className="text-2xl font-bold text-zinc-100">AI Reality Check</h2>
       </div>
 
-      <div className="bg-gradient-to-br from-zinc-800 to-zinc-900 border border-zinc-700 rounded-xl p-8 mb-10 shadow-xl">
-        <h3 className="text-emerald-400 text-sm font-bold uppercase tracking-widest mb-4">Reflection</h3>
-        <p className="text-xl text-zinc-100 leading-relaxed font-light">
-          "{data.reflection}"
-        </p>
-      </div>
+      <Card className="p-6 md:p-8 border-amber-500/20 bg-amber-500/5">
+        <div className="mb-8 space-y-4">
+          <h3 className="text-lg font-semibold text-zinc-300">Financial Breakdown of Your Tuesday:</h3>
+          <ul className="space-y-3">
+            {data.summary.map((item, idx) => (
+              <li key={idx} className="flex items-start">
+                <span className="text-amber-500 mr-2">•</span>
+                <span className="text-zinc-300 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div className="text-center space-y-4">
-        <p className="text-zinc-500 text-sm italic">
-          "The things you own, fun trips, and achievements give temporary happiness, but true joy comes from how you feel in your daily life."
-        </p>
-        
-        <button
-          onClick={onReset}
-          className="text-zinc-400 hover:text-white underline decoration-zinc-700 underline-offset-4 transition-colors text-sm"
-        >
-          Start Over
-        </button>
+        <div className="pt-6 border-t border-zinc-800">
+          <h3 className="text-lg font-semibold text-zinc-300 mb-4">Philosophical Check:</h3>
+          <p className="text-zinc-400 leading-relaxed whitespace-pre-wrap">
+            {data.reflection}
+          </p>
+        </div>
+      </Card>
+
+      <div className="text-center pt-8">
+         <Button variant="outline" onClick={onReset}>
+            Start Over
+         </Button>
       </div>
     </div>
   );
