@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '../components/ui/Card';
 import { NavLink } from 'react-router-dom';
-import { TrendingUp, Calculator, Receipt, Wallet, Flame, ArrowRight, ShieldCheck, Activity } from 'lucide-react';
+import { TrendingUp, Calculator, Receipt, Flame, ArrowRight, ShieldCheck, Activity } from 'lucide-react';
 import { formatINR } from '../services/sipMath';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 
@@ -66,7 +66,7 @@ export const Dashboard: React.FC = () => {
       {/* Quick Access Grid */}
       <div>
         <h2 className="text-xl font-bold text-zinc-100 mb-4">Quick Calculators</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <NavLink to="/sip" className="group block">
             <Card className="p-5 flex flex-col items-center justify-center text-center gap-3 h-full hover:border-cyan-500/50 hover:bg-zinc-800/50 transition-all">
               <div className="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -103,17 +103,6 @@ export const Dashboard: React.FC = () => {
             </Card>
           </NavLink>
 
-          <NavLink to="/net-worth" className="group block">
-            <Card className="p-5 flex flex-col items-center justify-center text-center gap-3 h-full hover:border-violet-500/50 hover:bg-zinc-800/50 transition-all">
-              <div className="w-12 h-12 rounded-full bg-violet-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Wallet className="w-6 h-6 text-violet-400" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-zinc-200">Net Worth</h4>
-                <p className="text-xs text-zinc-500 mt-1">Asset allocation</p>
-              </div>
-            </Card>
-          </NavLink>
 
           <NavLink to="/fire" className="group block col-span-2 lg:col-span-1">
             <Card className="p-5 flex flex-col items-center justify-center text-center gap-3 h-full hover:border-orange-500/50 hover:bg-zinc-800/50 transition-all border-orange-500/20 bg-orange-500/5">

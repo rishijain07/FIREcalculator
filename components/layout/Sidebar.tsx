@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, TrendingUp, Calculator, Receipt, Wallet, Flame } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, Calculator, Receipt, Flame } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 const navItems = [
@@ -8,7 +8,6 @@ const navItems = [
   { name: 'SIP Calculator', path: '/sip', icon: TrendingUp },
   { name: 'EMI Calculator', path: '/emi', icon: Calculator },
   { name: 'Income Tax', path: '/tax', icon: Receipt },
-  { name: 'Net Worth', path: '/net-worth', icon: Wallet },
   { name: 'FIRE Calc', path: '/fire', icon: Flame },
 ];
 

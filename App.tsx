@@ -7,7 +7,6 @@ import Dashboard from "./pages/Dashboard";
 import SipCalculator from "./pages/SipCalculator";
 import EmiCalculator from "./pages/EmiCalculator";
 import TaxCalculator from "./pages/TaxCalculator";
-import NetWorthTracker from "./pages/NetWorthTracker";
 import FireCalculator from "./pages/FireCalculator";
 
 const App: React.FC = () => {
@@ -19,7 +18,6 @@ const App: React.FC = () => {
           <Route path="/sip" element={<SipCalculator />} />
           <Route path="/emi" element={<EmiCalculator />} />
           <Route path="/tax" element={<TaxCalculator />} />
-          <Route path="/net-worth" element={<NetWorthTracker />} />
           <Route path="/fire" element={<FireCalculator />} />
         </Routes>
       </Layout>
