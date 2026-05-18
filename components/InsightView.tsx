@@ -36,7 +36,7 @@ const InsightView: React.FC<Props> = ({ data, onReset }) => {
         <p className="text-zinc-500 text-sm italic">
           "The things you own, fun trips, and achievements give temporary happiness, but true joy comes from how you feel in your daily life."
         </p>
-        
+
         <button
           onClick={onReset}
           className="text-zinc-400 hover:text-white underline decoration-zinc-700 underline-offset-4 transition-colors text-sm"

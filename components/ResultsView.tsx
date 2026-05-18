@@ -20,7 +20,7 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
   const graphHeight = height - 2 * padding;
 
   const maxCorpus = Math.max(...data.map(d => d.corpus), ...data.map(d => d.target));
-  
+
   // Scaling functions
   const getX = (index: number) => {
     return padding + (index / (data.length - 1)) * graphWidth;
@@ -32,15 +32,15 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
   };
 
   // Generate path for Corpus
-  const corpusPath = data.map((d, i) => 
+  const corpusPath = data.map((d, i) =>
     `${i === 0 ? 'M' : 'L'} ${getX(i)},${getY(d.corpus)}`
   ).join(' ');
 
   // Generate path for Target line
-  const targetPath = data.map((d, i) => 
+  const targetPath = data.map((d, i) =>
     `${i === 0 ? 'M' : 'L'} ${getX(i)},${getY(d.target)}`
   ).join(' ');
-  
+
   // Calculate labels
   const startAge = data[0].age;
   const endAge = data[data.length - 1].age;
@@ -51,18 +51,18 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const x = clientX - rect.left;
-    
+
     // Convert screen X to SVG X
     const svgX = (x / rect.width) * width;
-    
+
     // Inverse getX to find index
     // svgX = padding + (index / maxIdx) * graphWidth
     let index = Math.round(((svgX - padding) / graphWidth) * (data.length - 1));
-    
+
     // Clamp index
     if (index < 0) index = 0;
     if (index > data.length - 1) index = data.length - 1;
-    
+
     setActiveIndex(index);
   };
 
@@ -71,7 +71,7 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
   const handleMouseLeave = () => setActiveIndex(null);
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className="w-full overflow-hidden bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 mb-8 select-none touch-none cursor-crosshair"
       onMouseMove={handleMouseMove}
@@ -85,13 +85,13 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
             {/* Grid Lines */}
             <line x1={padding} y1={getY(0)} x2={width - padding} y2={getY(0)} stroke="#3f3f46" strokeWidth="1" />
             <line x1={padding} y1={getY(maxCorpus)} x2={width - padding} y2={getY(maxCorpus)} stroke="#3f3f46" strokeWidth="1" opacity="0.5" />
-            
+
             {/* Target Line */}
             <path d={targetPath} fill="none" stroke="#71717a" strokeWidth="2" strokeDasharray="5,5" />
-            
+
             {/* Corpus Line */}
             <path d={corpusPath} fill="none" stroke="#10b981" strokeWidth="3" />
-            
+
             {/* Area under Corpus (Gradient) */}
             <defs>
               <linearGradient id="corpusGradient" x1="0" y1="0" x2="0" y2="1">
@@ -112,7 +112,7 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
                 const x = getX(activeIndex);
                 const yCorpus = getY(point.corpus);
                 const yTarget = getY(point.target);
-                
+
                 // Tooltip Positioning
                 const tooltipWidth = 180;
                 const tooltipHeight = 90;
@@ -127,28 +127,28 @@ const Chart: React.FC<{ data: ChartDataPoint[] }> = ({ data }) => {
 
                     {/* Point on Corpus */}
                     <circle cx={x} cy={yCorpus} r="6" fill="#10b981" stroke="#18181b" strokeWidth="2" />
-                    
+
                     {/* Point on Target */}
                     <circle cx={x} cy={yTarget} r="4" fill="#71717a" stroke="#18181b" strokeWidth="2" />
 
                     {/* Tooltip Box */}
-                    <rect 
-                        x={tooltipX} 
-                        y={tooltipY} 
-                        width={tooltipWidth} 
-                        height={tooltipHeight} 
-                        rx="8" 
-                        fill="#18181b" 
-                        stroke="#3f3f46" 
+                    <rect
+                        x={tooltipX}
+                        y={tooltipY}
+                        width={tooltipWidth}
+                        height={tooltipHeight}
+                        rx="8"
+                        fill="#18181b"
+                        stroke="#3f3f46"
                         strokeWidth="1"
                         opacity="0.95"
                     />
-                    
+
                     {/* Tooltip Text */}
                     <text x={tooltipX + 15} y={tooltipY + 25} fill="#e4e4e7" fontSize="14" fontWeight="bold">
                       Age: {point.age}
                     </text>
-                    
+
                     <circle cx={tooltipX + 20} cy={tooltipY + 45} r="3" fill="#10b981" />
                     <text x={tooltipX + 35} y={tooltipY + 50} fill="#10b981" fontSize="12">
                        {formatCurrency(point.corpus)}

@@ -25,17 +25,17 @@ interface InputFieldProps {
   large?: boolean;
 }
 
-const InputField: React.FC<InputFieldProps> = ({ 
-  label, 
-  name, 
-  value, 
-  onChange, 
-  helpText, 
-  suffix, 
-  autoFocus, 
-  min, 
-  max, 
-  large 
+const InputField: React.FC<InputFieldProps> = ({
+  label,
+  name,
+  value,
+  onChange,
+  helpText,
+  suffix,
+  autoFocus,
+  min,
+  max,
+  large
 }) => {
   // Use a ref to handle focus manually on mount to prevent re-focusing glitches on render
   const inputRef = useRef<HTMLInputElement>(null);
@@ -77,7 +77,7 @@ const InputField: React.FC<InputFieldProps> = ({
 const InputForm: React.FC<Props> = ({ onComplete }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Use strings for internal state to allow smooth typing (decimals, deleting to empty, etc.)
   const [formData, setFormData] = useState({
     annualExpenses: "1200000",
@@ -92,7 +92,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    
+
     // Strict numeric validation (allow digits and one decimal point) to prevent invalid characters
     if (value === '' || /^\d*\.?\d*$/.test(value)) {
       setError(null);
@@ -119,7 +119,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Convert to numbers for validation and submission
     const currentAge = parseInput(formData.currentAge);
     const longevityAge = parseInput(formData.longevityAge);
@@ -152,19 +152,19 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
     <div className="max-w-xl mx-auto px-4 py-8">
       <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 text-center">Real Life FIRE</h1>
       <p className="text-zinc-400 text-sm md:text-base text-center mb-8">Let's calculate the reality, not just the dream.</p>
-      
+
       {/* Progress Indicators */}
       <div className="flex justify-center gap-2 mb-8">
         {[1, 2, 3].map((s) => (
-          <div 
+          <div
             key={s}
             className={`h-1 rounded-full transition-all duration-300 ${step === s ? 'w-8 bg-emerald-500' : 'w-2 bg-zinc-700'}`}
           />
         ))}
       </div>
-      
+
       <form onSubmit={step === 3 ? handleSubmit : handleNext} className="space-y-4">
-        
+
         {step === 1 && (
           <div className="bg-zinc-800/50 p-6 rounded-xl border border-zinc-800 backdrop-blur-sm animate-fade-in-up">
             <h2 className="text-xl text-emerald-400 font-bold mb-4">Step 1: Financials</h2>
@@ -193,7 +193,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
               suffix="₹"
               helpText="How much can you realistically add each year?"
             />
-            
+
             <button
               type="submit"
               className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-lg shadow-lg transform transition hover:scale-[1.01] active:scale-[0.99] mt-6"
@@ -255,7 +255,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
         {step === 3 && (
           <div className="bg-zinc-800/50 p-6 rounded-xl border border-zinc-800 backdrop-blur-sm animate-fade-in-up">
             <h2 className="text-xl text-purple-400 font-bold mb-6">Step 3: Plan Till</h2>
-            
+
             <div className="flex flex-col md:flex-row gap-4 items-center">
                <div className="w-full md:flex-1">
                  <InputField
@@ -270,7 +270,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
                   max={100}
                 />
                </div>
-               
+
                {/* Desktop Arrow */}
                <div className="hidden md:flex items-center pt-2 pb-8">
                   <span className="text-zinc-600 text-2xl">➔</span>
@@ -303,7 +303,7 @@ const InputForm: React.FC<Props> = ({ onComplete }) => {
             <div className="bg-purple-900/20 border border-purple-900/30 p-4 rounded-lg my-4">
                <p className="text-zinc-400 text-xs md:text-sm italic leading-relaxed">
                   <span className="text-purple-300 font-bold not-italic block mb-1">Disclaimer on Longevity:</span>
-                  As medical science advances, our lifespan might increase significantly in the coming decades. 
+                  As medical science advances, our lifespan might increase significantly in the coming decades.
                   Planning for 90 or 95 is much safer than planning for 75. It is better to have money left over than to run out.
                </p>
             </div>

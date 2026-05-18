@@ -17,7 +17,7 @@ const ReflectionView: React.FC<Props> = ({ onAnalyze }) => {
   return (
     <div className="max-w-2xl mx-auto px-4 py-12 animate-fade-in-up">
       <h2 className="text-3xl font-bold text-white mb-6">What changes after FIRE?</h2>
-      
+
       <div className="prose prose-invert prose-lg text-zinc-400 mb-8">
         <p>
           Imagine you have already achieved your number. You have the money invested.
