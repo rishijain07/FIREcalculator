@@ -19,15 +19,16 @@ export const BottomNav: React.FC = () => {
           <NavLink
             key={item.path}
             to={item.path}
-            className={({ isActive }) =>
-              cn(
-                'flex flex-col items-center gap-1 p-2 rounded-xl min-w-[3.5rem] transition-all',
-                isActive ? 'text-cyan-400' : 'text-zinc-500 hover:text-zinc-300'
-              )
-            }
           >
-            <item.icon className={cn('w-5 h-5', ({ isActive }: any) => isActive && 'animate-pulse')} />
-            <span className="text-[10px] font-medium tracking-wide">{item.name}</span>
+            {({ isActive }) => (
+              <div className={cn(
+                'flex flex-col items-center gap-1 p-2 rounded-xl min-w-[3.5rem] transition-all',
+                isActive ? 'text-emerald-500' : 'text-zinc-500 hover:text-zinc-300'
+              )}>
+                <item.icon className={cn('w-5 h-5', isActive && 'animate-pulse')} />
+                <span className="text-[10px] font-medium tracking-wide">{item.name}</span>
+              </div>
+            )}
           </NavLink>
         ))}
       </div>

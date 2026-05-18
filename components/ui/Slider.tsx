@@ -32,7 +32,7 @@ export const Slider: React.FC<SliderProps> = ({
       )}
       <div className="relative h-2 rounded-full bg-zinc-800">
         <div
-          className="absolute h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 pointer-events-none"
+          className="absolute h-full rounded-full bg-gradient-to-r bg-emerald-500 pointer-events-none"
           style={{ width: `${percentage}%` }}
         />
         <input
@@ -45,7 +45,7 @@ export const Slider: React.FC<SliderProps> = ({
           {...props}
         />
         <div
-          className="absolute top-1/2 -mt-2.5 w-5 h-5 rounded-full bg-white shadow-md border-2 border-cyan-500 pointer-events-none"
+          className="absolute top-1/2 -mt-2.5 w-5 h-5 rounded-full bg-white shadow-md border-2 border-emerald-500 pointer-events-none"
           style={{ left: `calc(${percentage}% - 10px)` }}
         />
       </div>
